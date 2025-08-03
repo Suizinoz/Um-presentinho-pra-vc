@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Te amo, Hanna</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+      font-family: 'Arial', sans-serif;
+      color: #fff;
+    }
+    .falling {
+      position: absolute;
+      font-size: 20px;
+      color: pink;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      from { top: -50px; }
+      to { top: 100vh; }
+    }
+    .center-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 48px;
+      color: #ff69b4;
+      text-shadow: 2px 2px 8px #fff;
+    }
+    .burst {
+      position: absolute;
+      font-size: 16px;
+      color: #ffb6c1;
+      animation: burst 1s ease-out forwards;
+      pointer-events: none;
+    }
+    @keyframes burst {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(2) translateY(-50px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="center-text">Te amo, Hanna</div>
+  <audio autoplay loop>
+    <source src="https://openai-cdn.typesense.net/music/tiago_iorc_dia_especial.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+  <script>
+    function createFallingText() {
+      const text = document.createElement('div');
+      text.className = 'falling';
+      text.textContent = 'Te amo, Hanna';
+      text.style.left = Math.random() * window.innerWidth + 'px';
+      text.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      document.body.appendChild(text);
+
+      setTimeout(() => text.remove(), 5000);
+    }
+
+    function createBurst(x, y) {
+      for (let i = 0; i < 20; i++) {
+        const burst = document.createElement('div');
+        burst.className = 'burst';
+        burst.textContent = 'Te amo';
+        burst.style.left = (x + Math.random() * 100 - 50) + 'px';
+        burst.style.top = (y + Math.random() * 100 - 50) + 'px';
+        document.body.appendChild(burst);
+        setTimeout(() => burst.remove(), 1000);
+      }
+    }
+
+    setInterval(createFallingText, 300);
+
+    document.body.addEventListener('click', e => {
+      createBurst(e.clientX, e.clientY);
+    });
+  </script>
+</body>
+</html>
